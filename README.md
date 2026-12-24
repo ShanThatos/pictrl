@@ -14,7 +14,6 @@ It was built to run the [NumBlitz server](https://github.com/ShanThatos/numblitz
 - **Public address without opening ports.** It creates the Cloudflare Tunnel and DNS record for the app, and a second one for the dashboard.
 - **Web dashboard** with live logs, filters by source and time, and a restart button. Logs are saved and survive reboots.
 - **Recovers by itself.** It tries again after a failed deploy, and reboots the Pi if the internet connection is lost.
-- **Fresh start every night.** It reboots at 2:00 AM.
 - **Watches its own repo too**, and exits when PiCtrl changes so that it can be started again on the new version.
 
 ## How it works
@@ -36,7 +35,7 @@ Each deploy runs in a process group, which collects its output for the dashboard
 ## Setup
 
 > [!WARNING]
-> PiCtrl reboots the machine it runs on: every night if the dashboard is on, and whenever it cannot reach the internet. Use a machine set aside for it.
+> PiCtrl reboots the machine it runs on whenever it cannot reach the internet. Use a machine set aside for it.
 
 You need Python 3.12 or later, Git, and [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) signed in to your Cloudflare account if you use tunnels. The dashboard uses port 80, which usually needs root.
 
